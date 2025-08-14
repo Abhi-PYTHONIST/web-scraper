@@ -1,0 +1,15 @@
+import requests
+from bs4 import BeautifulSoup
+
+# Step 1: Get the website's content
+response = requests.get("https://hindi.news18.com/")
+
+# Step 2: Create a Beautiful Soup object
+soup = BeautifulSoup(response.text, "html.parser")
+
+# Step 3: Find all the headlines and print them
+headlines = soup.find_all("a")
+
+# Step 4: Loop through the list of headlines and print the text of each one
+for headline in headlines:
+    print(headline.text)
